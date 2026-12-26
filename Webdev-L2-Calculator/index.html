@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CALCORA | Smart Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">C</span>
+            <span>CALCORA<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="nav-right">
+            <span class="nav-label">
+                SMART CALCULATOR
+                <span class="live-dot"></span>
+            </span>
+
+            <button class="theme-toggle" id="themeToggle"
+                    type="button" aria-label="Switch to light theme"
+                    title="Switch theme">
+                <span id="themeIcon">☀</span>
+            </button>
+        </div>
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- INTRODUCTION -->
+
+        <section class="intro">
+
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                SIMPLICITY MEETS PRECISION
+            </div>
+
+            <h1>Calculate <span>smarter.</span></h1>
+
+            <p>
+                Every number. Every operation.
+                One simple experience.
+            </p>
+
+        </section>
+
+
+        <!-- CALCULATOR -->
+
+        <section class="calculator-card">
+
+            <div class="calculator-header">
+
+                <div>
+                    <span class="section-label">YOUR WORKSPACE</span>
+                    <h2>Calculator</h2>
+                </div>
+
+                <div class="calculator-status">
+                    <span class="status-dot"></span>
+                    READY
+                </div>
+
+            </div>
+
+
+            <!-- DISPLAY -->
+
+            <div class="display-container">
+
+                <div class="display-label">
+                    <span>DISPLAY</span>
+                    <span>CALCORA / 01</span>
+                </div>
+
+                <div class="expression-display" id="expression">
+                    0
+                </div>
+
+                <div class="result-row">
+
+                    <div class="result-display" id="result">
+                        0
+                    </div>
+
+                    <button class="copy-btn" id="copyBtn"
+                            type="button" title="Copy result"
+                            aria-label="Copy result">
+                        <span id="copyIcon">▢</span>
+                    </button>
+
+                </div>
+
+                <p class="copy-feedback" id="copyFeedback"
+                   aria-live="polite"></p>
+
+            </div>
+
+
+            <!-- KEYPAD -->
+
+            <div class="keypad" id="keypad">
+
+                <button class="key function-key"
+                        data-action="clear">AC</button>
+
+                <button class="key function-key"
+                        data-action="delete">DEL</button>
+
+                <button class="key operator-key"
+                        data-value="%">%</button>
+
+                <button class="key operator-key"
+                        data-value="/">÷</button>
+
+
+                <button class="key number-key" data-value="7">7</button>
+                <button class="key number-key" data-value="8">8</button>
+                <button class="key number-key" data-value="9">9</button>
+                <button class="key operator-key" data-value="*">×</button>
+
+
+                <button class="key number-key" data-value="4">4</button>
+                <button class="key number-key" data-value="5">5</button>
+                <button class="key number-key" data-value="6">6</button>
+                <button class="key operator-key" data-value="-">−</button>
+
+
+                <button class="key number-key" data-value="1">1</button>
+                <button class="key number-key" data-value="2">2</button>
+                <button class="key number-key" data-value="3">3</button>
+                <button class="key operator-key" data-value="+">+</button>
+
+
+                <button class="key number-key zero-key" data-value="0">0</button>
+                <button class="key number-key" data-value=".">.</button>
+                <button class="key equals-key"
+                        data-action="calculate">=</button>
+
+            </div>
+
+
+            <!-- CALCULATION HISTORY -->
+
+            <section class="history-section">
+
+                <div class="history-header">
+
+                    <div>
+                        <span class="section-label">YOUR ACTIVITY</span>
+                        <h3>Calculation history</h3>
+                    </div>
+
+                    <button class="clear-history-btn"
+                            id="clearHistory" type="button">
+                        Clear all
+                    </button>
+
+                </div>
+
+                <div class="history-list" id="historyList">
+
+                    <div class="empty-history">
+                        <span>↻</span>
+                        <p>Your calculations will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="calculator-footer">
+                <span>✦</span>
+                BUILT FOR ACCURACY
+                <span class="footer-divider">|</span>
+                SIMPLE. FAST. RELIABLE.
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="features">
+
+            <div class="feature-item">
+                <span class="feature-icon">＋</span>
+                <div>
+                    <h3>Basic operations</h3>
+                    <p>All essential calculations</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <span class="feature-icon">⌫</span>
+                <div>
+                    <h3>Easy corrections</h3>
+                    <p>Clear or delete instantly</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <div>
+                    <h3>Accurate results</h3>
+                    <p>Smart expression evaluation</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>© 2026 CALCORA STUDIO</p>
+            <p>DESIGNED FOR PRECISION <span>✦</span></p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

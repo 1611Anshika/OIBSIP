@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMPERA | Temperature Studio</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    
+    <header class="navbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">°</span>
+            <span>TEMPERA<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="nav-right">
+            <span class="nav-label">
+                TEMPERATURE STUDIO
+                <span class="live-dot"></span>
+            </span>
+
+            <button class="theme-toggle" id="themeToggle"
+                    type="button" aria-label="Switch to light theme"
+                    title="Switch theme">
+                <span id="themeIcon">☀</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="intro">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                PRECISION IN EVERY DEGREE
+            </div>
+
+            <h1>Feel the <span>difference.</span></h1>
+
+            <p class="subtitle">
+                A smarter way to convert temperatures.
+                Simple, accurate and instant.
+            </p>
+        </section>
+
+        <section class="converter-card">
+
+            <div class="card-top">
+                <div>
+                    <span class="section-label">01 / INPUT</span>
+                    <h2>Enter temperature</h2>
+                </div>
+                <div class="thermometer-icon">🌡️</div>
+            </div>
+
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="temperature"
+                    inputmode="decimal"
+                    placeholder="00.00"
+                    autocomplete="off"
+                    aria-label="Enter temperature"
+                >
+                <span class="input-decoration">DEGREES</span>
+            </div>
+
+            <div class="unit-heading">
+                <label for="unit">SELECT INPUT UNIT</label>
+                <span>Choose your starting scale</span>
+            </div>
+
+            <div class="unit-selector" id="unitSelector">
+                <button class="unit-option active" data-unit="Celsius" type="button">
+                    <span class="unit-symbol">°C</span>
+                    <span class="unit-name">Celsius</span>
+                </button>
+
+                <button class="unit-option" data-unit="Fahrenheit" type="button">
+                    <span class="unit-symbol">°F</span>
+                    <span class="unit-name">Fahrenheit</span>
+                </button>
+
+                <button class="unit-option" data-unit="Kelvin" type="button">
+                    <span class="unit-symbol">K</span>
+                    <span class="unit-name">Kelvin</span>
+                </button>
+            </div>
+
+            <p class="error-message" id="errorMessage" role="alert"></p>
+
+            <button class="convert-btn" id="convertBtn" type="button">
+                <span>Convert temperature</span>
+                <span class="btn-arrow">↗</span>
+            </button>
+
+            <div class="results-section">
+                <div class="results-heading">
+                    <div>
+                        <span class="section-label">02 / RESULTS</span>
+                        <h2>Your conversions</h2>
+                    </div>
+                    <span class="result-tag">ALL SCALES</span>
+                </div>
+
+                <div class="results-grid">
+
+                    <div class="result-card celsius">
+                        <span class="result-symbol">°C</span>
+                        <span class="result-unit">CELSIUS</span>
+                        <h3 id="celsiusResult">--</h3>
+                        <span class="result-description">Centigrade scale</span>
+                    </div>
+
+                    <div class="result-card fahrenheit">
+                        <span class="result-symbol">°F</span>
+                        <span class="result-unit">FAHRENHEIT</span>
+                        <h3 id="fahrenheitResult">--</h3>
+                        <span class="result-description">Imperial scale</span>
+                    </div>
+
+                    <div class="result-card kelvin">
+                        <span class="result-symbol">K</span>
+                        <span class="result-unit">KELVIN</span>
+                        <h3 id="kelvinResult">--</h3>
+                        <span class="result-description">Absolute scale</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <span>✦</span> Accurate conversions. Zero guesswork.
+            </div>
+
+        </section>
+
+        <section class="info-section">
+            <div class="info-item">
+                <span class="info-icon">↔</span>
+                <div>
+                    <h3>Three scales</h3>
+                    <p>Celsius, Fahrenheit & Kelvin</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">✓</span>
+                <div>
+                    <h3>Reliable results</h3>
+                    <p>Accurate mathematical formulas</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">∞</span>
+                <div>
+                    <h3>Instant conversion</h3>
+                    <p>Convert whenever you need</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 TEMPERA STUDIO</p>
+            <p>DESIGNED FOR PRECISION <span>✦</span></p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

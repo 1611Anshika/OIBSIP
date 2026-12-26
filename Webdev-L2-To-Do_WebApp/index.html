@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Daily Productivity</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+     <link rel="stylesheet" href="style.css">
+    <!-- NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="toast-container"
+        aria-live="polite" aria-atomic="false">
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <span>TaskFlow</span>
+            </div>
+
+            <div class="header-right">
+                <div class="current-date" id="currentDate">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>Loading date...</span>
+                </div>
+
+                <button class="theme-toggle" id="themeToggle"
+                    aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <div class="welcome-text">
+                    <span class="greeting-tag">
+                        <i class="fa-solid fa-sparkles"></i>
+                        YOUR PERSONAL WORKSPACE
+                    </span>
+
+                    <h1>Make today <span>count.</span></h1>
+
+                    <p>
+                        Organize your thoughts, manage your tasks,
+                        and make progress one step at a time.
+                    </p>
+                </div>
+
+                <div class="welcome-illustration">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+            </section>
+
+
+            <!-- PRODUCTIVITY PROGRESS SECTION -->
+
+            <section class="progress-section">
+
+                <div class="progress-header">
+
+                    <div class="progress-heading">
+                        <span class="progress-tag">
+                            YOUR DAILY ACHIEVEMENT
+                        </span>
+
+                        <h2>Keep the momentum!</h2>
+
+                        <p>Every completed task is a step forward.</p>
+                    </div>
+
+                    <div class="progress-trophy">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+
+                </div>
+
+                <div class="progress-details">
+
+                    <div>
+                        <h1 id="progressPercentage">0%</h1>
+                        <span>Overall completion</span>
+                    </div>
+
+                    <p id="progressCount">0 of 0 tasks completed</p>
+
+                </div>
+
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="Task completion progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="progressTrack"
+                >
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill"
+                    ></div>
+
+                </div>
+
+                <div class="progress-footer">
+
+                    <span id="completedProgress">
+                        0 Completed
+                    </span>
+
+                    <span id="pendingProgress">
+                        0 Remaining
+                    </span>
+
+                </div>
+
+                <div class="progress-message" id="progressMessage">
+
+                    <i class="fa-solid fa-sparkles"></i>
+
+                    <span>Let's get started! Your progress begins here.</span>
+
+                </div>
+
+            </section>
+            <!-- STATISTICS SECTION -->
+            <section class="stats-container">
+
+                <div class="stat-card total-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card pending-card">
+                    <div class="stat-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Pending</p>
+                        <h2 id="pendingCount">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card completed-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="completedCount">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ADD TASK SECTION -->
+            <section class="add-task-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>What's on your mind?</h2>
+                        <p>Add a new task to get started.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm" class="task-input-container">
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-pen"></i>
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="Enter your next task..."
+                            autocomplete="off"
+                            maxlength="150"
+                        >
+                    </div>
+                    <!-- TASK PRIORITY -->
+                    <div class="priority-wrapper">
+
+                        <label for="taskPriority">
+                            <i class="fa-solid fa-flag"></i>
+                            Priority
+                        </label>
+
+                        <select id="taskPriority">
+
+                            <option value="low">Low</option>
+
+                            <option value="medium" selected>
+                                Medium
+                            </option>
+
+                            <option value="high">High</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- TASK DEADLINE -->
+                    <div class="deadline-wrapper">
+
+                        <label for="taskDueDate">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            Due Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="taskDueDate"
+                        >
+
+                    </div>
+
+                    <button type="submit" class="add-task-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- TASK LISTS -->
+            <section class="task-lists-container">
+
+                <!-- PENDING TASKS -->
+                <div class="task-section">
+
+                    <div class="task-section-header">
+
+                        <div class="task-title">
+                            <div class="list-icon pending-icon">
+                                <i class="fa-solid fa-list-ul"></i>
+                            </div>
+
+                            <div>
+                                <h2>Pending Tasks</h2>
+                                <p>Things you need to get done</p>
+                            </div>
+                        </div>
+
+                        <span class="task-counter" id="pendingLabel">
+                            0 pending
+                        </span>
+
+                    </div>
+
+                    <div class="task-list" id="pendingTasks">
+
+                        <!-- Pending tasks will appear here -->
+
+                        <div class="empty-state">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            <h3>All caught up!</h3>
+                            <p>Your pending tasks will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPLETED TASKS -->
+                <div class="task-section completed-section">
+
+                    <div class="task-section-header">
+
+                        <div class="task-title">
+                            <div class="list-icon completed-icon">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+
+                            <div>
+                                <h2>Completed Tasks</h2>
+                                <p>Look at what you've accomplished!</p>
+                            </div>
+                        </div>
+
+                        <span class="task-counter completed-counter"
+                            id="completedLabel">
+                            0 completed
+                        </span>
+
+                    </div>
+
+                    <div class="task-list" id="completedTasks">
+
+                        <!-- Completed tasks will appear here -->
+
+                        <div class="empty-state">
+                            <i class="fa-solid fa-trophy"></i>
+                            <h3>Nothing completed yet</h3>
+                            <p>Completed tasks will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>
+                Made with <i class="fa-solid fa-heart"></i> by Anshika.
+                Keep moving forward!
+            </p>
+        </footer>
+
+    </div>
+
+
+
+</body>
+</html>
