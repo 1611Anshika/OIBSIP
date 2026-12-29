@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureAuth | Welcome Back</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="main-container">
+
+        <!-- LEFT SECTION -->
+
+        <section class="visual-section">
+
+            <nav class="brand">
+                <div class="brand-icon">S</div>
+                <span>secure<span class="brand-light">auth.</span></span>
+            </nav>
+
+            <div class="visual-content">
+
+                <span class="eyebrow">
+                    YOUR SPACE. YOUR SECURITY.
+                </span>
+
+                <h1>
+                    A safer space<br>
+                    starts with <em>you.</em>
+                </h1>
+
+                <p class="visual-description">
+                    Your digital world deserves better protection.
+                    Sign in and continue where you left off,
+                    with confidence and complete control.
+                </p>
+
+                <div class="visual-art">
+
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+
+                    <div class="art-circle">
+                        <div class="inner-circle">
+                            <span class="lock-icon">✦</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-tag tag-one">
+                        <span class="status-dot"></span>
+                        Privacy first
+                    </div>
+
+                    <div class="floating-tag tag-two">
+                        ✧ Secure access
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="visual-footer">
+                <span>BUILT AROUND YOUR PRIVACY</span>
+                <span>01 — 03</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SECTION -->
+
+        <section class="form-section">
+
+            <div class="form-top">
+                <span>MEMBER ACCESS</span>
+                <span class="top-indicator">● SECURE LOGIN</span>
+            </div>
+
+            <div class="login-content">
+
+                <div class="welcome-label">
+                    <span></span> GOOD TO SEE YOU AGAIN
+                </div>
+
+                <h2>Welcome<br>back<span>.</span></h2>
+
+                <p class="form-description">
+                    Pick up right where you left off.
+                    Your account is waiting for you.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">EMAIL ADDRESS</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="password-label">
+                            <label for="password">PASSWORD</label>
+                        </div>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button type="button" id="togglePassword">
+                                SHOW
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="errorMessage" class="error-message"></p>
+
+                    <button type="submit" class="login-button">
+                        <span>Sign in to your account</span>
+                        <span class="arrow">↗</span>
+                    </button>
+
+                </form>
+
+                <div class="divider">
+                    <span>NEW AROUND HERE?</span>
+                </div>
+
+                <a href="register.html" class="register-link">
+                    Create your account <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="form-footer">
+                <span>© 2026 SECUREAUTH</span>
+                <span>MADE FOR A SAFER DIGITAL WORLD.</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <a href="dashboard.html" class="brand">secureauth<span>.</span></a>
+
+        <div class="nav-right">
+            <div class="nav-user">
+                <div class="nav-avatar" id="userAvatar">U</div>
+                <span id="headerName">User</span>
+            </div>
+            <button class="logout-button" id="logoutButton">
+                Log out ↗
+            </button>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-banner">
+            <div class="welcome-content">
+                <span class="eyebrow">YOUR PERSONAL SECURITY SPACE</span>
+                <h1>Welcome back,<br><span id="welcomeName">User</span>.</h1>
+                <p>Your account, your information, your security — all in one place.</p>
+
+                <div class="welcome-status">
+                    <span class="status-dot"></span>
+                    Your session is active
+                </div>
+            </div>
+
+            <div class="welcome-art">
+                <div class="art-circle circle-one"></div>
+                <div class="art-circle circle-two"></div>
+                <div class="art-lock">⌑</div>
+                <span class="art-label">PRIVATE<br>BY DESIGN</span>
+            </div>
+
+            <div class="banner-number">01 / 03</div>
+        </section>
+
+        <!-- Overview -->
+        <section class="overview-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">AT A GLANCE</span>
+                    <h2>Your account overview</h2>
+                </div>
+                <span class="overview-date">SECUREAUTH / DASHBOARD</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>ACCOUNT STATUS</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <h3>Active</h3>
+                    <p>Your account is ready to use.</p>
+                </article>
+
+                <article class="stat-card highlighted-stat">
+                    <div class="stat-top">
+                        <span>PASSWORD STORAGE</span>
+                        <span class="stat-icon">⌑</span>
+                    </div>
+                    <h3>Hashed</h3>
+                    <p>Your password is not stored as plain text.</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>SESSION</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+                    <h3>Active</h3>
+                    <p>You are currently logged in.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Account Information -->
+        <section class="account-section" id="account">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PERSONAL INFORMATION</span>
+                    <h2>Your account details</h2>
+                </div>
+            </div>
+
+            <div class="account-card">
+                <div class="profile-intro">
+                    <div class="large-avatar" id="largeAvatar">U</div>
+                    <div>
+                        <h3 id="detailName">User</h3>
+                        <p>SecureAuth member</p>
+                    </div>
+                    <span class="member-tag">MEMBER</span>
+                </div>
+
+                <div class="account-divider"></div>
+
+                <div class="account-details">
+                    <div class="detail-item">
+                        <span>FULL NAME</span>
+                        <p id="userName">User</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>EMAIL ADDRESS</span>
+                        <p id="userEmail">user@example.com</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>ACCOUNT TYPE</span>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Section -->
+        <section class="security-section" id="security">
+            <div class="security-copy">
+                <span class="eyebrow">SECURITY CENTER</span>
+                <h2>Privacy starts<br>with protection.</h2>
+                <p>
+                    SecureAuth uses password hashing and session-based
+                    login to demonstrate essential authentication practices.
+                </p>
+            </div>
+
+            <div class="security-checks">
+                <div class="security-check">
+                    <span class="check-symbol">✓</span>
+                    <div>
+                        <h4>Password hashing</h4>
+                        <p>Password is stored as a hash in this demo.</p>
+                    </div>
+                    <span class="check-label">ENABLED</span>
+                </div>
+
+                <div class="security-check">
+                    <span class="check-symbol">✓</span>
+                    <div>
+                        <h4>Session management</h4>
+                        <p>Login session is maintained for this tab.</p>
+                    </div>
+                    <span class="check-label">ACTIVE</span>
+                </div>
+
+                <div class="security-check">
+                    <span class="check-symbol">✓</span>
+                    <div>
+                        <h4>Protected dashboard</h4>
+                        <p>Unauthenticated visitors are redirected.</p>
+                    </div>
+                    <span class="check-label">ENABLED</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <span class="brand">secureauth<span>.</span></span>
+            <p>Designed with privacy in mind.</p>
+            <span>© 2026 SECUREAUTH</span>
+        </footer>
+
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>
